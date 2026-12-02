@@ -5,10 +5,15 @@ public class EnemyPatrol : MonoBehaviour
 
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
+    private Animator animator;
 
     public Transform pointLeft;
     public Transform pointRight;
     public float speed = 4;
+
+    public bool takingDamage = false;
+    public bool isDead = false;
+
 
     private Transform currentPoint;
 
@@ -16,6 +21,7 @@ public class EnemyPatrol : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
         currentPoint = pointRight.transform;
     }
 
@@ -23,10 +29,19 @@ public class EnemyPatrol : MonoBehaviour
     void Update()
     {
         Vector2 point = currentPoint.position - transform.position;
-        if (currentPoint == pointRight) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
-        else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        if (!takingDamage)
+        {
+            if (currentPoint == pointRight) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
+            else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
 
-        if(Vector2.Distance(transform.position, currentPoint.position) < 0.5f)
+        if (isDead) Destroy(gameObject);
+
+        if(Mathf.Abs(transform.position.x - currentPoint.position.x) < 0.5f)
         {
             if (currentPoint == pointRight)
             {
@@ -39,5 +54,19 @@ public class EnemyPatrol : MonoBehaviour
                 sprite.flipX = false;
             }
         }
+    }
+    public void GotHit()
+    {
+        GameObject temp = Instantiate(EnemyDie, transform.position, Quaternion.identity);
+        Destroy(temp, 1.0f);
+          
+        takingDamage = true;
+        animator.Play("enemy_death");
+    }
+
+    public GameObject EnemyDie;
+    public void Die()
+    {
+        isDead = true;
     }
 }
