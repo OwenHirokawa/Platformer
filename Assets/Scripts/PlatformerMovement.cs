@@ -1,5 +1,7 @@
+using System;
 using System.Security.Claims;
 using UnityEngine;
+using TMPro;
 
 public class PlatformerMovement : MonoBehaviour
 {
@@ -9,6 +11,13 @@ public class PlatformerMovement : MonoBehaviour
     private float moveDir = 0;
 
     private Rigidbody2D rb;
+
+    private Animator anim;
+
+    public TextMeshProUGUI coinText;
+
+    private int coinsCollected = 0;
+    private int totalCoins;
 
     private bool isGrounded = false;
     private bool onPlatform = false;
@@ -31,6 +40,11 @@ public class PlatformerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
         spawnLocation = transform.position;
+
+        anim = GetComponent<Animator>();
+
+        totalCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
+        coinText.text = "Coins: " + coinsCollected + "/" + totalCoins;
     }
 
     void Update()
@@ -77,6 +91,9 @@ public class PlatformerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Coin"))
         {
+            coinsCollected++;
+            coinText.text = "Coins: " + coinsCollected + "/" + totalCoins;
+
             GameObject temp = Instantiate(sfxPlayer, transform.position, Quaternion.identity);
             Destroy(temp, 1.0f);
             Destroy(collision.gameObject);
@@ -95,5 +112,8 @@ public class PlatformerMovement : MonoBehaviour
             }
         }
     }
-
+    public void Die()
+    {
+        anim.SetTrigger("Die");
+    }
 }

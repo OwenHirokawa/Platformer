@@ -47,9 +47,23 @@ public class Enemy2 : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Player")
+        if (collision.CompareTag("Player"))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Animator anim = collision.GetComponent<Animator>();
+            if (anim != null)
+            {
+                anim.SetTrigger("Die");
+            }
+            PlatformerMovement movement = collision.GetComponent<PlatformerMovement>();
+            if (movement != null)
+            {
+                movement.enabled = false;
+            }
+            Invoke(nameof(RestartLevel), 2f);
         }
+    }
+    void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
