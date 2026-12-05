@@ -11,6 +11,8 @@ public class FootCollider : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("Coin")) return;
+
         if(collision.gameObject.CompareTag("Enemy") && player.linearVelocity.y < 0)
         {
             player.linearVelocity = new Vector2(player.linearVelocity.x, jumpForce);

@@ -34,6 +34,7 @@ public class PlatformerMovement : MonoBehaviour
 
     public GameObject sfxPlayer;
 
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -89,6 +90,7 @@ public class PlatformerMovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
         if (collision.gameObject.CompareTag("Coin"))
         {
             coinsCollected++;

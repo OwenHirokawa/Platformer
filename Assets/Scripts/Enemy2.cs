@@ -12,7 +12,7 @@ public class Enemy2 : MonoBehaviour
     public Transform pointRight;
     public float speed = 4;
 
-
+    public GameObject DeathSFX;
 
     private Transform currentPoint;
 
@@ -60,6 +60,9 @@ public class Enemy2 : MonoBehaviour
                 movement.enabled = false;
             }
             Invoke(nameof(RestartLevel), 2f);
+
+            Instantiate(DeathSFX, collision.transform.position, Quaternion.identity);
+
         }
     }
     void RestartLevel()
